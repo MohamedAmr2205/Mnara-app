@@ -5,16 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:assistant/app/tabs_scaffold.dart';
 import 'package:assistant/data/app_controller.dart';
 import 'package:assistant/features/groups/group_screen.dart';
-import 'package:assistant/features/groups/groups_screen.dart';
 import 'package:assistant/features/groups/start_session_screen.dart';
-import 'package:assistant/features/history/history_screen.dart';
 import 'package:assistant/features/lock/lock_screen.dart';
 import 'package:assistant/features/payment/payment_screen.dart';
-import 'package:assistant/features/search/search_screen.dart';
 import 'package:assistant/features/session/finish_screen.dart';
 import 'package:assistant/features/session/session_screen.dart';
 import 'package:assistant/features/settings/change_pin_screen.dart';
-import 'package:assistant/features/settings/settings_screen.dart';
 import 'package:assistant/features/student/student_screen.dart';
 import 'package:assistant/features/sync/sync_screen.dart';
 
@@ -58,42 +54,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.lock,
         builder: (context, state) => const LockScreen(),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => TabsScaffold(shell: shell),
-        branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.groups,
-                builder: (context, state) => const GroupsScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.search,
-                builder: (context, state) => const SearchScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.history,
-                builder: (context, state) => const HistoryScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.settings,
-                builder: (context, state) => const SettingsScreen(),
-              ),
-            ],
-          ),
-        ],
+      GoRoute(
+        path: AppRoutes.groups,
+        builder: (context, state) => const TabsScaffold(currentIndex: 0),
+      ),
+      GoRoute(
+        path: AppRoutes.search,
+        builder: (context, state) => const TabsScaffold(currentIndex: 1),
+      ),
+      GoRoute(
+        path: AppRoutes.history,
+        builder: (context, state) => const TabsScaffold(currentIndex: 2),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const TabsScaffold(currentIndex: 3),
       ),
       GoRoute(
         path: AppRoutes.changePin,

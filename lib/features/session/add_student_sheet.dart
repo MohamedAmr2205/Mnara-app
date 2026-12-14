@@ -11,6 +11,7 @@ import 'package:assistant/core/design/widgets/status_chip.dart';
 import 'package:assistant/core/util/date_utils.dart';
 import 'package:assistant/core/util/text_utils.dart';
 import 'package:assistant/data/app_controller.dart';
+import 'package:assistant/domain/app_state.dart';
 import 'package:assistant/domain/logic.dart';
 import 'package:assistant/domain/models.dart';
 

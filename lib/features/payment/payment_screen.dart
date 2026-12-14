@@ -12,6 +12,7 @@ import 'package:assistant/core/design/widgets/status_chip.dart';
 import 'package:assistant/core/util/date_utils.dart';
 import 'package:assistant/core/util/text_utils.dart';
 import 'package:assistant/data/app_controller.dart';
+import 'package:assistant/domain/app_state.dart';
 import 'package:assistant/domain/logic.dart';
 import 'package:assistant/domain/models.dart';
 
@@ -325,8 +326,8 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                 onPressed: canSave
                     ? () {
                         // canSave guarantees both values are non-null.
-                        final pay = amount!;
-                        final when = date!;
+                        final pay = amount;
+                        final when = date;
                         ref
                             .read(appProvider.notifier)
                             .addPayment(

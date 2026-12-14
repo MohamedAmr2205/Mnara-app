@@ -18,7 +18,7 @@ String newSalt() {
 
 /// Salted, iterated SHA-256 of [pin] as hex.
 String hashPin(String pin, String salt) {
-  var bytes = utf8.encode('$salt:$pin');
+  List<int> bytes = utf8.encode('$salt:$pin');
   for (var i = 0; i < _rounds; i++) {
     bytes = sha256.convert(bytes).bytes;
   }
